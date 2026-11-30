@@ -84,3 +84,52 @@ void task2() {
     fclose(out);
     printf("Готово! Результат записан в файл: %s\n", out_fname);
 }
+
+
+
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+#include <locale.h>
+
+double calculate(double x);
+int t4();
+
+int main() {
+    setlocale(LC_CTYPE, "RUS");
+    t4();
+
+    return 0;
+}
+
+int t4() {
+    double x, a, b, f, h;
+    a = -1.0;
+    b = 2.0;
+    h = 0.2;
+
+    char fname[20] = "number.txt";
+    FILE* out;
+
+    puts("Создание файла");
+    if ((out = fopen(fname, "wt")) == NULL) {
+        printf("Ошибка открытия файла для записи\n");
+        return 0;
+    }
+
+    puts("\n   x          y");
+    puts("-----------------------");
+
+    for (x = a; x <= b + (h / 2.0); x += h) {
+        f = calculate(x);
+        printf("%6.2lf %10.4lf\n", x, f);
+        fprintf(out, "%.2lf\n", f); // если нужны и x, и y: fprintf(out, "%6.2lf %10.4lf\n", x, f);
+    }
+
+    fclose(out);
+    puts("\nДанные записаны в number.txt");
+    return 1;
+}
+
+double calculate(double x) {
+    return x * x + 3 * x - 1;
+}
