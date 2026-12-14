@@ -142,3 +142,13 @@ double step = (size > 1) ? (B - A) / (size - 1) : 0.0;
         ptr_array[i] = calculate(x);
     }
     return ptr_array;
+int put_elements(double* ptr_array, int size) {
+    if (size <= 0) {
+        printf("Массив пуст.\n");
+        return 0;
+    }
+    for (int i = 0; i < size; i++) {
+        printf("[%d] -> %.2lf\n", i, ptr_array[i]);
+    }
+    return size;
+}
