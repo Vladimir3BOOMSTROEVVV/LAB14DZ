@@ -632,3 +632,129 @@ int countShortWords(const char* str) {
     }
     return count;
 }
+
+
+
+#define _CRT_SECURE_NO_WARNINGS
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <ctype.h>
+#include <locale.h>
+#include <stdlib.h>
+#define A 0.0
+#define B 2.0
+#define MAX_LEN 256
+
+void clear_input_buffer(void);
+double calculate(double x);
+double* full_elements(double* ptr_array, int size);
+double* calc_elements(double* ptr_array, int size);
+int put_elements(double* ptr_array, int size);
+double findMaxInRange(const double* arr, int size, int K, int M);
+double sredarif(const char* str);
+
+int main(void) {
+    setlocale(LC_CTYPE, "RUS");
+    system("chcp 1251");
+    double* ptr_array;
+    int size;
+
+    printf("Введите размер массива: ");
+    if (scanf("%d", &size) != 1 || size <= 0) {
+        printf("Ошибка: некорректный размер массива.\n");
+        return -1;
+    }
+
+    ptr_array = (double*)malloc(size * sizeof(double));
+    if (ptr_array == NULL) {
+        puts("error");
+        return -1;
+    }
+
+    full_elements(ptr_array, size);
+    double* calc_array = calc_elements(ptr_array, size);
+    if (calc_array == NULL) {
+        puts("error");
+        free(ptr_array);
+        return -1;
+    }
+
+    printf("\nИсходный массив (f(x) = x^2 + 3x - 1 на [%.1lf; %.1lf]):\n", A, B);
+    put_elements(ptr_array, size);
+    printf("\nПреобразованный массив (каждый второй элемент увеличен на 1):\n");
+    put_elements(calc_array, size);
+
+    
+}
+
+void clear_input_buffer(void) {
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF) {
+    }
+}
+
+
+double calculate(double x) {
+    return x * x + 3.0 * x - 1.0;
+}
+
+double* full_elements(double* ptr_array, int size) {
+    double step = (size > 1) ? (B - A) / (size - 1) : 0.0;
+
+    for (int i = 0; i < size; i++) {
+        double x = A + i * step;
+        ptr_array[i] = calculate(x);
+    }
+    return ptr_array;
+}
+
+double* calc_elements(double* ptr_array, int size) {
+    double* new_arr = (double*)malloc(size * sizeof(double));
+    if (new_arr == NULL) {
+        return NULL;
+    }
+    for (int i = 0; i < size; i++) {
+        if (i % 2 == 0) {
+            new_arr[i] = ptr_array[i];
+        }
+        else {
+            new_arr[i] = ptr_array[i] + 1.0;
+        }
+    }
+    return new_arr;
+}
+
+int put_elements(double* ptr_array, int size) {
+    if (size <= 0) {
+        printf("Массив пуст.\n");
+        return 0;
+    }
+    for (int i = 0; i < size; i++) {
+        printf("[%d] -> %.2lf\n", i+1, ptr_array[i]);
+    }
+    return size;
+}
+
+double findMaxInRange(const double* arr, int size, int K, int M) {
+    if (K > M) {
+        int temp = K;
+        K = M;
+        M = temp;
+    }
+    if (K < 0 || M >= size) {
+        printf("Ошибка: индексы выходят за границы массива.\n");
+        return 0.0;
+    }
+    double maxVal = arr[K];
+    for (int i = K + 1; i <= M; i++) {
+        if (arr[i] > maxVal) {
+            maxVal = arr[i];
+        }
+    }
+    return maxVal;
+}
+
+double sredarif(const char* str) {
+    
+}
