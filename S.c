@@ -133,3 +133,12 @@ int t4() {
 double calculate(double x) {
     return x * x + 3 * x - 1;
 }
+
+
+double step = (size > 1) ? (B - A) / (size - 1) : 0.0;
+
+    for (int i = 0; i < size; i++) {
+        double x = A + i * step;
+        ptr_array[i] = calculate(x);
+    }
+    return ptr_array;
