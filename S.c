@@ -152,3 +152,24 @@ int put_elements(double* ptr_array, int size) {
     }
     return size;
 }
+
+интервале индексов [K, M]
+double findMaxInRange(const double* arr, int size, int K, int M) {
+    if (K > M) {
+        int temp = K;
+        K = M;
+        M = temp;
+    }
+    if (K < 0 || M >= size) {
+        printf("Ошибка: индексы выходят за границы массива.\n");
+        return 0.0;
+    }
+
+    double maxVal = arr[K];
+    for (int i = K + 1; i <= M; i++) {
+        if (arr[i] > maxVal) {
+            maxVal = arr[i];
+        }
+    }
+    return maxVal;
+}
