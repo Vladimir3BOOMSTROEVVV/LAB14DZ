@@ -135,3 +135,152 @@ double calculate(double x) {
 }
 
 
+омощь с Лабораторной по C
+Conversation Log
+между первым и 2 заданием еще одно появилось 
+Задание 2. Разработайте дополнительные собственные функции обработки массива.
+2.1. Добавьте функцию вычисления суммы элементов массива от индекса begin до индекса end включительно:
+
+double sum_elements(double *ptr_array, int begin, int end);
+Выведите вычисленное этой функцией значение в функции main().
+
+2.2 Добавьте функцию поиска элемента равного a:
+
+int find_element(double *ptr_array, int n, double element);
+возвращающую индекс найденного элемента или -1, если такого элемента нет.
+
+Организуйте обращение к этим функциям из функции main() для вывода результата.
+
+2.3 Реализуйте в виде отдельной функции <type> function (double *ptr_array, int n, ...) один из следующих вариантов обработки созданного массива:
+
+Определение индекса минимального элемента.
+
+
+Добавил все три функции прямо между Заданием 1 и блоком удаления/вставки и обновил весь проект:
+
+Что добавлено
+
+double sum_elements(double* ptr_array, int begin, int end) (п. 2.1)
+Считает сумму элементов от begin до end включительно (если ввести begin > end, меняет их местами).
+
+int find_element(double* ptr_array, int n, double element) (п. 2.2)
+Ищет элемент element в массиве через сравнение fabs(ptr_array[i] - element) < 1e-6 (чтобы дробные числа double вроде 0.75 находились без сбоев из-за погрешности округления). Возвращает индекс или -1.
+(При вводе дробного числа в консоли используй точку, например 0.75.)
+
+int find_min_index(double* ptr_array, int n) (п. 2.3)
+Проходит по массиву и возвращает индекс минимального элемента (или -1, если массив пуст).
+
+Какие файлы обновлены
+arrays.h — добавлены прототипы и Doxygen-заметки (@param, @return).
+arrays.c — добавлена реализация функций (и #include <math.h> для fabs).
+main.c — добавлен ввод и вывод результатов всех трёх функций сразу после ДЗ 13 и перед удалением/вставкой.
+test_arrays.c — добавлены тесты для новых функций и для удаления/вставки.
+README.md и Makefile — обновлены описание функций и сборка.
+Проверка
+Решение lab-arrays.slnx собралось в MSBuild без ошибок и предупреждений.
+Все 10 тестов из test_arrays.c успешно пройдены (All tests passed!).
+напиши сюда в чат что добавить в файлы с кодом я не за компьютером сейчас
+
+Вот точные фрагменты, которые нужно добавить в файлы с кодом (я уже записал их у тебя на ПК, здесь — чтобы можно было посмотреть с телефона или перенести вручную).
+
+1. В src/arrays.h
+
+Добавить после averageWithoutMin (перед delete_k):
+
+c
+/**
+ * Вычисление суммы элементов массива в диапазоне индексов [begin, end] включительно
+ * @param ptr_array указатель на массив
+ * @param begin начальный индекс (включительно)
+ * @param end конечный индекс (включительно)
+ * @return сумма элементов на отрезке [begin, end]
+ */
+double sum_elements(double* ptr_array, int begin, int end);
+/**
+ * Поиск элемента, равного заданному значению element
+ * @param ptr_array указатель на массив
+ * @param n размер массива
+ * @param element искомое значение
+ * @return индекс найденного элемента или -1, если элемент не найден
+ */
+int find_element(double* ptr_array, int n, double element);
+/**
+ * Определение индекса минимального элемента массива
+ * @param ptr_array указатель на массив
+ * @param n размер массива
+ * @return индекс минимального элемента (или -1, если массив пуст)
+ */
+int find_min_index(double* ptr_array, int n);
+2. В src/arrays.c
+В самом верху подключить <math.h> (нужен для fabs):
+c
+#include <math.h>
+После функции averageWithoutMin (перед delete_k) добавить 3 функции:
+c
+double sum_elements(double* ptr_array, int begin, int end) {
+    if (begin > end) {
+        int temp = begin;
+        begin = end;
+        end = temp;
+    }
+    double sum = 0.0;
+    for (int i = begin; i <= end; i++) {
+        sum = sum + ptr_array[i];
+    }
+    return sum;
+}
+int find_element(double* ptr_array, int n, double element) {
+    for (int i = 0; i < n; i++) {
+        if (fabs(ptr_array[i] - element) < 1e-6) {
+            return i;
+        }
+    }
+    return -1;
+}
+int find_min_index(double* ptr_array, int n) {
+    if (n <= 0) {
+        return -1;
+    }
+    int min_index = 0;
+    for (int i = 1; i < n; i++) {
+        if (ptr_array[i] < ptr_array[min_index]) {
+            min_index = i;
+        }
+    }
+    return min_index;
+}
+3. В src/main.c
+
+Добавить после вывода ДЗ 13 (averageWithoutMin) и перед удалением каждого k-го элемента:
+
+c
+    printf("\n--- Доп. задание 2.1: сумма элементов от begin до end ---\n");
+    int begin, end;
+    printf("Введите индекс begin (от 0 до %d): ", size - 1);
+    scanf("%d", &begin);
+    printf("Введите индекс end (от 0 до %d): ", size - 1);
+    scanf("%d", &end);
+    if (begin < 0 || begin >= size || end < 0 || end >= size) {
+        printf("Ошибка: индексы выходят за границы [0, %d].\n", size - 1);
+    }
+    else {
+        double sumRes = sum_elements(ptr_array, begin, end);
+        printf("Сумма элементов на интервале [%d, %d] = %.2lf\n", begin, end, sumRes);
+    }
+    printf("\n--- Доп. задание 2.2: поиск элемента ---\n");
+    double target;
+    printf("Введите искомое значение элемента: ");
+    if (scanf("%lf", &target) == 1) {
+        int foundIdx = find_element(ptr_array, size, target);
+        if (foundIdx != -1) {
+            printf("Элемент %.2lf найден на индексе %d\n", target, foundIdx);
+        }
+        else {
+            printf("Элемент %.2lf не найден (результат: -1)\n", target);
+        }
+    }
+    printf("\n--- Доп. задание 2.3: индекс минимального элемента ---\n");
+    int minIdx = find_min_index(ptr_array, size);
+    if (minIdx != -1) {
+        printf("Индекс минимального элемента: %d (значение = %.2lf)\n", minIdx, ptr_array[minIdx]);
+}
