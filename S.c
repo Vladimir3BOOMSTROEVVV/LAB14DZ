@@ -304,3 +304,43 @@ double sum_elements(double* begin, double* end) {
     }
     return sum;
 }
+
+    if (size > 0) {
+        int k_ins;
+        printf("Введите k (k >= 1): ");
+        if (scanf("%d", &k_ins) == 1 && k_ins >= 1) {
+            ptr_array = insert_after_each_k(ptr_array, &size, k_ins, -999.0);
+            printf("Массив после вставки -999 после каждого %d-го элемента:\n", k_ins);
+            put_elements(ptr_array, size);
+        }
+        else {
+            printf("Ошибка: некорректное значение k.\n");
+        }
+}
+
+double* insert_after_each_k(double* ptr_arr, int* size, int k, double value) {
+    if (k <= 0 || *size <= 0) {
+        return ptr_arr;
+    }
+
+    int count = *size / k;
+    if (count == 0) {
+        return ptr_arr;
+    }
+
+    int new_size = *size + count;
+    double* tmp = (double*)realloc(ptr_arr, new_size * sizeof(double));
+    if (tmp == NULL) {
+        puts("error");
+        return ptr_arr;
+    }
+    ptr_arr = tmp;
+
+    int cur_size = *size;
+    for (int pos = count * k; pos >= k; pos -= k) {
+        cur_size = insert_at(ptr_arr, cur_size, pos, value);
+    }
+
+    *size = cur_size;
+    return ptr_arr;
+}
