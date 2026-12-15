@@ -284,3 +284,23 @@ c
     if (minIdx != -1) {
         printf("Индекс минимального элемента: %d (значение = %.2lf)\n", minIdx, ptr_array[minIdx]);
 }
+// Сумма элементов от индекса k1 до k2 включительно:
+double sumRes = sum_elements(ptr_array + k1, ptr_array + k2);
+// (то же самое можно записать как &ptr_array[k1], &ptr_array[k2])
+
+// Сумма всего массива целиком:
+double total = sum_elements(ptr_array, ptr_array + size - 1);
+
+double sum_elements(double* begin, double* end) {
+    if (begin > end) {
+        double* temp = begin;
+        begin = end;
+        end = temp;
+    }
+
+    double sum = 0.0;
+    for (double* p = begin; p <= end; p++) {
+        sum = sum + *p;
+    }
+    return sum;
+}
