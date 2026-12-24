@@ -540,3 +540,9 @@ void sort_list_kokteil(Node* head) {
         left = left->next;
     }
 }
+
+node->prev = NULL;
+        if (head != NULL) {
+            head->prev = node;
+        }
+        head = node;
