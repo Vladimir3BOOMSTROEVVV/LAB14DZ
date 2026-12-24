@@ -484,3 +484,59 @@ typedef struct Node {
 Node* create_list(double* arr, int size);
 void print_list(Node* head);
 void free_list(Node* head);
+
+
+Node* create_list(double* arr, int size) {
+    Node* head = NULL;
+    for (int i = size - 1; i >= 0; i--) {
+        Node* node = (Node*)malloc(sizeof(Node));
+        node->data = arr[i];
+        node->next = head;
+        node->prev = NULL;
+        if (head != NULL) {
+            head->prev = node;
+        }
+        head = node;
+    }
+    return head;
+}
+
+void sort_list_kokteil(Node* head) {
+    if (head == NULL) return;
+
+    // Ставим left на начало, right на конец списка
+    Node* left = head;
+    Node* right = head;
+    while (right->next != NULL) {
+        right = right->next;
+    }
+
+    int swapped = 1;
+    while (left != right && swapped) {
+        swapped = 0;
+
+        // Проход слева направо
+        for (Node* p = left; p != right; p = p->next) {
+            if (p->data > p->next->data) {
+                double tmp = p->data;
+                p->data = p->next->data;
+                p->next->data = tmp;
+                swapped = 1;
+            }
+        }
+        right = right->prev;
+
+        if (left == right || !swapped) break;
+
+        // Проход справа налево
+        for (Node* p = right; p != left; p = p->prev) {
+            if (p->prev->data > p->data) {
+                double tmp = p->prev->data;
+                p->prev->data = p->data;
+                p->data = tmp;
+                swapped = 1;
+            }
+        }
+        left = left->next;
+    }
+}
