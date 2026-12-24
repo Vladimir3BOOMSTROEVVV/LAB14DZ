@@ -445,3 +445,32 @@ void print_list(Node* head) {
         i++;
     }
 }
+
+Node* create_list(double* arr, int size) {
+    Node* head = NULL;
+    for (int i = size - 1; i >= 0; i--) {
+        Node* node = (Node*)malloc(sizeof(Node));
+        node->data = arr[i];
+        node->next = head;
+        head = node;
+    }
+    return head;
+}
+
+void print_list(Node* head) {
+    Node* p = head;
+    int i = 0;
+    while (p != NULL) {
+        printf("[%d] -> %.2lf\n", i, p->data);
+        p = p->next;
+        i++;
+    }
+}
+
+void free_list(Node* head) {
+    while (head != NULL) {
+        Node* tmp = head;
+        head = head->next;
+        free(tmp);
+    }
+}
