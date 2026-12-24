@@ -344,3 +344,50 @@ double* insert_after_each_k(double* ptr_arr, int* size, int k, double value) {
     *size = cur_size;
     return ptr_arr;
 }
+
+// Шейкерная сортировка (перемешиванием)
+void sort_kokteil(double* ptrarr, int n) {
+    int left = 0;
+    int right = n - 1;
+    int swapped = 1;
+
+    while (left < right && swapped) {
+        swapped = 0;
+
+        // Проход слева направо: "всплывает" максимальный элемент
+        for (int i = left; i < right; i++) {
+            if (ptrarr[i] > ptrarr[i + 1]) {
+                double temp = ptrarr[i];
+                ptrarr[i] = ptrarr[i + 1];
+                ptrarr[i + 1] = temp;
+                swapped = 1;
+            }
+        }
+        right--;
+
+        // Проход справа налево: "тонет" минимальный элемент
+        for (int i = right; i > left; i--) {
+            if (ptrarr[i - 1] > ptrarr[i]) {
+                double temp = ptrarr[i - 1];
+                ptrarr[i - 1] = ptrarr[i];
+                ptrarr[i] = temp;
+                swapped = 1;
+            }
+        }
+        left++;
+    }
+}
+
+// Сортировка простыми вставками
+void sort_insert(double* ptrarr, int n) {
+    for (int i = 1; i < n; i++) {
+        double temp = ptrarr[i];
+        int j = i - 1;
+
+        while (j >= 0 && ptrarr[j] > temp) {
+            ptrarr[j + 1] = ptrarr[j];
+            j--;
+        }
+        ptrarr[j + 1] = temp;
+    }
+}
