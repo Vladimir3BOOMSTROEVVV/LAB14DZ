@@ -474,3 +474,13 @@ void free_list(Node* head) {
         free(tmp);
     }
 }
+
+
+typedef struct Node {
+    double data;
+    struct Node* next;
+} Node;
+
+Node* create_list(double* arr, int size);
+void print_list(Node* head);
+void free_list(Node* head);
