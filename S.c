@@ -391,3 +391,47 @@ void sort_insert(double* ptrarr, int n) {
         ptrarr[j + 1] = temp;
     }
 }
+
+// Создание списка из массива (идём с конца — элементы ложатся в том же порядке)
+Node* create_list(double* arr, int size) {
+    Node* head = NULL;
+    for (int i = size - 1; i >= 0; i--) {
+        Node* node = (Node*)malloc(sizeof(Node));
+        node->data = arr[i];
+        node->next = head;
+        head = node;
+    }
+    return head;
+}
+
+// Сортировка списка вставками
+Node* sort_list(Node* head) {
+    Node* sorted = NULL;
+    while (head != NULL) {
+        Node* cur = head;
+        head = head->next;
+
+        if (sorted == NULL || cur->data < sorted->data) {
+            cur->next = sorted;
+            sorted = cur;
+        }
+        else {
+            Node* p = sorted;
+            while (p->next != NULL && p->next->data < cur->data) {
+                p = p->next;
+            }
+            cur->next = p->next;
+            p->next = cur;
+        }
+    }
+    return sorted;
+}
+
+// Освобождение памяти списка
+void free_list(Node* head) {
+    while (head != NULL) {
+        Node* tmp = head;
+        head = head->next;
+        free(tmp);
+    }
+}
