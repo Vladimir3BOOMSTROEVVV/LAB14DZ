@@ -435,3 +435,13 @@ void free_list(Node* head) {
         free(tmp);
     }
 }
+
+
+void print_list(Node* head) {
+    int i = 0;
+    while (head != NULL) {
+        printf("[%d] -> %.2lf\n", i, head->data);
+        head = head->next; // переходим к следующему узлу
+        i++;
+    }
+}
