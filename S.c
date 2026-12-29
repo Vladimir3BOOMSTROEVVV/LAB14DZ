@@ -546,3 +546,42 @@ node->prev = NULL;
             head->prev = node;
         }
         head = node;
+
+
+
+for (i = 0; i < N; i++) {
+    if (data.has_que[i] == 1) {
+        n_que++;
+    }
+    else {
+        break;
+    }
+}
+for (i = 0; i < N; i++) {
+    if (data.has_tls[i] == 1) {
+        n_tls++;
+    }
+    else {
+        break;
+    }
+}
+for (i = 0; i < N; i++) {
+    if (data.has_dns[i] == 1) {
+        n_dns++;
+    }
+    else {
+        break;
+    }
+}
+
+actual_n = n_que;
+if (n_tls < actual_n) {
+    actual_n = n_tls;
+}
+if (n_dns < actual_n) {
+    actual_n = n_dns;
+}
+if (actual_n == 0) {
+    printf("Ошибка: нет ни одного полного отсчёта по всем трём компонентам.\n");
+    return 1;
+}
